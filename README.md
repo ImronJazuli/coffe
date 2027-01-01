@@ -3,7 +3,7 @@
 Website buku menu & branding interaktif **Lurre Coffee** (Kediri) dengan 64 aset foto HD WebP (57 kartu menu unik, hasil ekstraksi `MENU BOOK LURRE.pdf` + 4× AI Upscale Real-ESRGAN serta 3 foto studio tambahan untuk varian yang tidak terpotret terpisah), logo resmi `LURRE·` transparan, dan performa cepat (`292.5 KB` HTML, lazy-loaded assets).
 
 ## Live Demo (GitHub Pages)
-- https://imronjazuli.github.io/coffe/lurre_coffee.html
+- https://imronjazuli.github.io/coffe/coffe.html
 
 ## Informasi Brand
 - **Alamat:** Jl. Singonegaran Gg. III No.40, Singonegaran, Kec. Pesantren, Kota Kediri, Jawa Timur 64132
@@ -14,7 +14,7 @@ Website buku menu & branding interaktif **Lurre Coffee** (Kediri) dengan 64 aset
 - **Linktree:** https://linktr.ee/lurrecoffee
 
 ## Struktur Berkas
-- `lurre_coffee.html` — halaman utama website (`292 KB`, memuat aset dari `assets/lurre_hd/`)
+- `coffe.html` — halaman utama website (`~294 KB`, memuat aset dari `assets/lurre_hd/`)
 - `assets/lurre_hd/` — 64 aset foto HD WebP + ikon resmi `LURRE·`
 - `assets/lurre/` — aset foto hasil ekstraksi asli dari PDF
 - `MENU BOOK LURRE.pdf` — sumber buku menu PDF (14 halaman)

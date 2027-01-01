@@ -1047,13 +1047,19 @@ html.dark .orb-card.is-side::after { background: transparent; }
   position: relative;
   z-index: 1;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: 999px;
   font-weight: 700;
   font-size: 13.5px;
   white-space: nowrap;
   color: var(--muted);
-  transition: color .4s var(--ease);
+  transition: color .32s var(--ease), background-color .28s var(--ease), transform .25s var(--ease);
+}
+.seg button:focus { outline: none; }
+.seg button:focus-visible { outline: 2px solid var(--hot); outline-offset: -3px; }
+@media (hover: hover) {
+  .seg button[aria-pressed="false"]:hover { color: var(--text); background: color-mix(in oklab, var(--accent) 10%, transparent); }
+  .seg button:active { transform: scale(.96); }
 }
 .seg button[aria-pressed="true"] { color: var(--on-accent); }
 .seg-thumb {
@@ -1069,18 +1075,27 @@ html.dark .orb-card.is-side::after { background: transparent; }
   transition: transform .55s var(--ease);
 }
 
-.menu-filters-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.temp-filter { display: flex; gap: 6px; }
+.menu-filters-right { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+@media (max-width: 767px) { .menu-filters-right { flex-wrap: wrap; width: 100%; } .menu-search { flex: 1 1 200px; } }
+.temp-filter { display: flex; gap: 6px; flex: none; }
 .temp-btn {
-  padding: 8px 14px;
+  padding: 9px 15px;
   border-radius: 999px;
   background: var(--mist);
   border: 1px solid var(--line);
   font-size: 12.5px;
   font-weight: 700;
   color: var(--muted);
+  transition: transform .24s var(--ease), background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
 }
-.temp-btn.on { background: var(--hot); color: #fff; border-color: transparent; }
+@media (hover: hover) {
+  .temp-btn:not(.on):hover { color: var(--text); border-color: var(--rim); transform: translateY(-2px); box-shadow: 0 8px 18px -12px color-mix(in oklab, var(--brand) 55%, transparent); }
+  .temp-btn[data-temp="hot"]:not(.on):hover { border-color: rgba(218, 92, 24, .5); color: #B8470C; background: rgba(218, 92, 24, .09); }
+  .temp-btn[data-temp="ice"]:not(.on):hover { border-color: rgba(24, 132, 212, .5); color: #0F67A6; background: rgba(24, 132, 212, .09); }
+  html.dark .temp-btn[data-temp="hot"]:not(.on):hover { color: #FFB06B; background: rgba(235, 118, 42, .18); }
+  html.dark .temp-btn[data-temp="ice"]:not(.on):hover { color: #8AD0FC; background: rgba(66, 168, 240, .18); }
+}
+.temp-btn.on { background: var(--hot); color: #fff; border-color: transparent; box-shadow: 0 8px 18px -10px color-mix(in oklab, var(--hot) 65%, transparent); }
 
 .menu-search {
   display: flex;
@@ -1098,8 +1113,8 @@ html.dark .orb-card.is-side::after { background: transparent; }
 
 .sub-chips { padding-inline: var(--inset); display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
 .sub-chip { padding: 7px 15px; border-radius: 999px; background: var(--mist); color: var(--muted); font-size: 13px; font-weight: 700; border: 1px solid transparent; transition: all .25s; }
-.sub-chip:hover { color: var(--text); border-color: var(--rim); }
-.sub-chip.on { background: var(--hot); color: #fff; }
+.sub-chip:hover { color: var(--text); border-color: var(--rim); transform: translateY(-2px); box-shadow: 0 8px 18px -12px color-mix(in oklab, var(--brand) 48%, transparent); }
+.sub-chip.on { background: var(--hot); color: #fff; box-shadow: 0 8px 18px -10px color-mix(in oklab, var(--hot) 65%, transparent); }
 
 .menu-container { padding-inline: var(--inset); display: grid; gap: 48px; }
 .cat-block { display: grid; gap: 20px; }
@@ -1118,7 +1133,13 @@ html.dark .orb-card.is-side::after { background: transparent; }
   overflow: hidden;
   transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
 }
-.mcard:hover { transform: translateY(-4px); border-color: var(--rim); box-shadow: var(--shadow); }
+.mcard:hover { transform: translateY(-6px); border-color: var(--hot); box-shadow: 0 26px 48px -22px color-mix(in oklab, var(--brand) 52%, transparent); }
+.mcard-thumb img, .tile .pdf-slot img { transition: transform .55s var(--ease), opacity .5s var(--ease); }
+@media (hover: hover) {
+  .mcard:hover .mcard-thumb img { transform: scale(1.06); }
+  .mcard:hover .mcard-hint { color: var(--hot); }
+  .tile:hover .pdf-slot img { transform: scale(1.05); }
+}
 .mcard-thumb { height: 176px; width: 100%; border-bottom: 1px solid var(--line); }
 .mcard-body { padding: 18px 20px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; }
 .mcard-name { font-family: var(--f-display); font-weight: 700; font-size: 18.5px; line-height: 1.2; }
@@ -1254,13 +1275,52 @@ html.dark .temp-ice { background: rgba(66, 168, 240, .20); color: #8AD0FC; borde
 .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 36px 32px; align-items: start; }
 .faq-side { grid-column: 1 / span 5; position: sticky; top: 120px; display: grid; gap: 20px; justify-items: start; }
 .faq-list { grid-column: 7 / -1; display: grid; gap: 10px; }
-.qa { border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
-.qa[open] { background: var(--mist); }
-.qa summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 22px; cursor: pointer; font-family: var(--f-display); font-weight: 700; font-size: clamp(16px, 1.3vw, 18.5px); }
+.qa {
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: background-color .35s var(--ease), border-color .3s var(--ease), transform .3s var(--ease), box-shadow .35s var(--ease);
+}
+@media (hover: hover) {
+  .qa:hover { border-color: var(--rim); transform: translateY(-2px); box-shadow: 0 14px 30px -22px color-mix(in oklab, var(--brand) 48%, transparent); }
+  .qa:hover summary .ibtn { background: color-mix(in oklab, var(--hot) 18%, var(--mist)); color: var(--hot); }
+}
+.qa[open] { background: var(--mist); border-color: var(--rim); }
+.qa summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 14px 14px 22px;
+  cursor: pointer;
+  border-radius: 24px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.3vw, 18.5px);
+  transition: color .25s var(--ease);
+}
+.qa summary:focus { outline: none; }
+.qa summary:focus-visible { outline: 2px solid var(--hot); outline-offset: -3px; border-radius: 24px; }
 .qa summary::-webkit-details-marker { display: none; }
-.qa summary .i { transition: transform .4s var(--ease); }
+.qa summary .ibtn { transition: background-color .3s var(--ease), color .3s var(--ease), transform .38s var(--ease); }
+.qa summary .i { transition: transform .38s cubic-bezier(.34, 1.4, .64, 1); }
 .qa[open] summary .i { transform: rotate(45deg); }
-.qa-body { padding: 0 22px 20px; color: var(--muted); font-size: 14.5px; }
+.qa[open] summary .ibtn { background: var(--hot); color: #fff; }
+.qa::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+  opacity: 1;
+}
+.qa:not([open])::details-content { block-size: 0; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .qa::details-content {
+    transition: block-size .42s cubic-bezier(.22, 1, .36, 1), opacity .32s var(--ease), content-visibility .42s allow-discrete;
+  }
+}
+.qa-body { padding: 0 22px 22px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
 @media (max-width: 900px) { .faq-side, .faq-list { grid-column: 1 / -1; position: static; } }
 
 .contact { padding-block: calc(var(--pad) * .35) clamp(28px, 4vw, 52px); }
@@ -1321,6 +1381,10 @@ html.dark .temp-ice { background: rgba(66, 168, 240, .20); color: #8AD0FC; borde
 .foot-mark-wrap { margin-top: clamp(36px, 5vw, 64px); clip-path: inset(-35% -6% 0 -6%); }
 .wordmark { font-family: var(--f-display); font-weight: 800; font-size: clamp(64px, 16vw, 210px); line-height: .82; letter-spacing: -.04em; white-space: nowrap; text-align: center; background: none; }
 .wordmark .ch { display: inline-block; will-change: transform; }
+.wordmark-lurre { display: flex; justify-content: center; align-items: baseline; gap: clamp(2px, 1.2vw, 18px); line-height: 1; color: var(--wood-ink); background: transparent; padding-block: 6px 2px; }
+.wordmark-lurre .ch svg { display: block; height: clamp(68px, 13.5vw, 186px); width: auto; overflow: visible; }
+.wordmark-lurre .ch-g1 { margin-left: clamp(-6px, -0.5vw, -2px); }
+.wordmark-lurre .ch-g5 { margin-left: clamp(2px, 0.8vw, 12px); }
 .foot-emblem-row { display: flex; align-items: center; gap: 16px; }
 .foot-emblem-disc { --d: 68px; flex: none; }
 .foot-tagline { display: grid; gap: 2px; font-size: 13.5px; line-height: 1.45; }
@@ -1672,8 +1736,8 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
        ====================================================================== -->
   <section class="regions" aria-label="Bab Kuliner LURRE">
     <div class="wrap sec-head">
-      <h2 class="h2">Enam bab rasa dalam satu buku menu</h2>
-      <div class="sec-aside"><p>Klik bab mana saja untuk langsung melompat ke daftar sajian lengkapnya di Buku Menu.</p></div>
+      <h2 class="h2">Pilih suasana, temukan menumu</h2>
+      <div class="sec-aside"><p>Dari espresso pagi hingga dessert penutup — ketuk kategori untuk langsung menjelajahi sajian lengkapnya.</p></div>
     </div>
     <ul class="region-list">
       <li>
@@ -1726,9 +1790,9 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
        ====================================================================== -->
   <section id="galeri" class="gallery">
     <div class="wrap sec-head">
-      <h2 class="h2">Galeri visual pilihan LURRE</h2>
+      <h2 class="h2">Potret dari meja baja</h2>
       <div class="sec-aside">
-        <p>Cuplikan visual pilihan kopi, mocktail, hidangan utama, dan dessert khas Lurre Coffee. Klik foto mana saja untuk memperbesar tampilan.</p>
+        <p>Ragam kopi, mocktail, hidangan utama, dan dessert yang paling sering mencuri perhatian. Ketuk foto untuk melihat lebih dekat.</p>
 
       </div>
     </div>
@@ -1827,7 +1891,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
     <div class="menu-toolbar">
       <div class="seg" id="menuSeg" role="group" aria-label="Filter kelompok menu" style="--n:5;--i:0">
         <span class="seg-thumb" aria-hidden="true"></span>
-        <button type="button" data-group="featured" aria-pressed="true">Sorotan</button>
+        <button type="button" data-group="featured" aria-pressed="true">Favorit</button>
         <button type="button" data-group="minuman" aria-pressed="false">Minuman</button>
         <button type="button" data-group="makanan" aria-pressed="false">Makanan</button>
         <button type="button" data-group="dessert" aria-pressed="false">Dessert &amp; Kids</button>
@@ -1992,7 +2056,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
       </nav>
     </div>
     <div class="foot-mark-wrap">
-      <p class="wordmark" aria-label="LURRE"><span class="ch">L</span><span class="ch">U</span><span class="ch">R</span><span class="ch">R</span><span class="ch">E</span></p>
+      <p class="wordmark wordmark-lurre" aria-label="LURRE"><span class="ch ch-g0" aria-hidden="true"><svg viewBox="0 0 35.8 104" width="35.8" height="104" fill="currentColor" fill-rule="evenodd"><path d="M5.5,16.2L3.0,17.2L2.0,40.2L2.0,63.8L1.0,78.0L2.8,79.8L5.0,79.5L28.8,68.8L30.0,68.8L34.5,66.0L34.0,63.8L33.2,63.0L31.5,63.0L7.0,74.0L5.8,73.5L7.0,17.2Z"/></svg></span><span class="ch ch-g1" aria-hidden="true"><svg viewBox="0 0 74.0 104" width="74.0" height="104" fill="currentColor" fill-rule="evenodd"><path d="M1.0,38.0L1.2,40.8L9.5,43.0L12.0,44.5L12.0,56.8L13.0,62.0L16.8,69.2L20.5,73.2L23.5,75.2L29.8,77.8L33.8,78.2L41.2,77.8L46.0,76.0L51.2,72.8L55.8,67.5L58.8,60.8L59.8,53.2L59.8,45.2L61.8,44.0L70.2,42.8L72.8,41.2L72.8,39.2L71.2,38.0L56.0,41.2L55.0,42.2L55.0,58.2L52.8,64.5L45.2,72.0L39.0,74.0L32.8,74.0L28.8,73.0L24.5,70.8L21.8,68.5L18.5,64.2L16.8,59.5L16.0,41.2L14.5,40.0L8.0,38.0L6.0,38.0L4.5,37.0L2.5,37.0Z"/></svg></span><span class="ch ch-g2" aria-hidden="true"><svg viewBox="0 0 41.0 104" width="41.0" height="104" fill="currentColor" fill-rule="evenodd"><path d="M2.0,18.0L1.0,20.0L1.8,30.2L1.8,53.8L3.0,82.0L5.5,82.8L7.0,81.2L6.5,57.2L15.2,54.8L18.0,54.5L36.5,74.2L38.8,74.2L39.8,73.2L39.0,70.8L22.5,52.8L29.5,46.8L32.5,42.0L33.5,35.5L31.2,29.0L29.5,26.5L26.5,24.0L21.0,21.0L10.0,18.0L4.5,17.5ZM6.2,22.0L12.5,22.8L22.0,26.2L25.8,29.0L28.8,33.5L28.8,40.2L24.5,45.8L17.8,49.8L7.5,52.2L6.2,51.2L5.5,22.8Z"/></svg></span><span class="ch ch-g3" aria-hidden="true"><svg viewBox="0 0 40.8 104" width="40.8" height="104" fill="currentColor" fill-rule="evenodd"><path d="M1.8,18.0L1.0,20.8L1.2,37.2L2.2,51.8L2.2,74.0L3.2,82.0L5.2,82.8L7.0,81.5L7.0,69.2L6.0,57.5L7.5,56.5L17.2,54.2L36.0,74.0L38.5,74.2L39.5,72.5L38.8,70.5L22.5,52.8L23.2,51.5L29.2,47.0L33.0,40.5L33.0,32.8L30.5,28.0L25.5,23.5L18.2,20.0L10.0,18.0L4.5,17.5ZM5.8,22.0L15.8,23.8L22.8,26.8L27.5,31.2L29.2,36.8L28.0,41.5L22.8,47.0L17.0,50.0L7.0,52.2L6.0,51.5L6.0,35.0L5.2,27.0Z"/></svg></span><span class="ch ch-g4" aria-hidden="true"><svg viewBox="0 0 31.5 104" width="31.5" height="104" fill="currentColor" fill-rule="evenodd"><path d="M2.2,19.8L1.0,21.5L1.2,76.0L3.0,77.0L29.5,76.8L30.2,74.5L29.5,73.0L5.8,72.8L5.0,72.0L5.0,53.2L5.8,52.5L24.5,52.5L26.8,51.2L26.8,49.2L24.8,48.0L5.8,48.2L5.0,47.5L5.0,24.5L5.8,23.8L28.5,23.8L29.5,22.8L29.5,20.8L28.5,19.8Z"/></svg></span><span class="ch ch-g5" aria-hidden="true"><svg viewBox="0 0 7.0 104" width="7.0" height="104" fill="currentColor" fill-rule="evenodd"><path d="M2.5,49.8L1.0,51.5L1.0,53.5L2.2,55.2L3.8,55.5L5.5,54.2L5.8,51.8L4.2,50.0Z"/></svg></span></p>
     </div>
     <div class="foot-base">
       <span>© 2027 Lurre Coffee · Singonegaran, Kediri</span>
@@ -2940,7 +3004,7 @@ function renderMenu() {
     const totalItems = MENU_DATA.reduce((s, c) => s + c.items.length, 0);
     html = `
       <div class="cat-block">
-        <div class="cat-header"><h3>Sorotan Favorit LURRE</h3><span>8 Pilihan Andalan · Kopi, Mocktail, Eatery &amp; Dessert</span></div>
+        <div class="cat-header"><h3>Menu Favorit LURRE</h3><span>8 Pilihan Andalan · Kopi, Mocktail, Eatery &amp; Dessert</span></div>
         <div class="menu-grid">${picks.map(p => buildMenuCardHtml(p.cat, p.it)).join('')}</div>
 
       </div>
@@ -2980,7 +3044,7 @@ function renderMenu() {
   if (groupScope === 'all' && activeSub === 'all' && !isFiltering) {
     html += `
       <div class="menu-expand-wrap">
-        <button class="temp-btn" type="button" onclick="jumpToCategory('featured','all');document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Ringkas ke 8 Sorotan</button>
+        <button class="temp-btn" type="button" onclick="jumpToCategory('featured','all');document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Kembali ke Favorit</button>
       </div>
     `;
   }
