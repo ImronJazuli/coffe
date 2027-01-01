@@ -124,6 +124,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
+main { overflow-x: clip; }
 main > section { position: relative; overflow-x: clip; }
 main > section, .cat-block { scroll-margin-top: 92px; }
 .addon-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; }
@@ -685,7 +686,7 @@ html.dark .pdf-logo-img { filter: invert(1) brightness(1.05); mix-blend-mode: sc
 /* ==========================================================================
    3. FRAMED EDITORIAL HERO
    ========================================================================== */
-.hero { height: 100vh; height: 100svh; min-height: 640px; position: relative; }
+.hero { height: 100vh; height: 100svh; min-height: 640px; position: relative; overflow: clip; }
 .hero-shot {
   --open: 0;
   position: absolute;
@@ -984,6 +985,7 @@ html.dark .orb-card.is-side::after { background: transparent; }
 .stack-where { grid-column: 1; color: var(--muted); font-size: 14px; }
 .stack-price { grid-column: 1 / -1; margin-top: 8px; font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); color: var(--hot); }
 .stack-plate .ibtn { grid-column: 2; grid-row: 1 / span 2; width: 52px; height: 52px; }
+.stack-controls { display: none; }
 @media (max-width: 767px) {
   .stack-card { height: calc(100svh - 84px); min-height: 460px; }
   .stack-specs { left: 16px; right: auto; top: 68px; width: auto; max-width: calc(100% - 32px); display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 12px 14px; border-radius: 20px; }
@@ -1468,19 +1470,71 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   .orb-card-body h3 { font-size: 20px; }
   .orb-card-body p { font-size: 12.5px; min-height: 2.4em; }
 
-  .showcase { padding-block: 48px; }
+  .showcase { padding-block: 48px; overflow-x: hidden; }
   .stack {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 14px;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
     scrollbar-width: none;
-    padding: 4px 14px 14px;
+    padding: 4px 14px 18px;
     gap: 12px;
   }
   .stack::-webkit-scrollbar { display: none; }
-  .stack-item { position: static; flex: 0 0 84vw; max-width: 340px; scroll-snap-align: center; }
-  .stack-card { height: 400px; min-height: 0; max-height: none; border-radius: 26px; }
+  .stack-item { position: static; flex: 0 0 82vw; flex-shrink: 0; max-width: 332px; min-width: 0; scroll-snap-align: start; scroll-snap-stop: normal; }
+  .stack-card { height: 400px; min-height: 0; max-height: none; border-radius: 26px; user-select: none; -webkit-user-select: none; }
+  .stack-bg img { -webkit-user-drag: none; user-select: none; }
+  .stack-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 2px 14px 0;
+  }
+  .stack-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    touch-action: manipulation;
+    transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+  }
+  .stack-nav-btn:active { transform: scale(.94); }
+  .stack-nav-btn .i { width: 16px; height: 16px; }
+  .stack-dots { display: flex; align-items: center; gap: 4px; }
+  .stack-dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    touch-action: manipulation;
+  }
+  .stack-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--text) 28%, transparent);
+    transition: width .28s var(--ease), background-color .28s var(--ease);
+  }
+  .stack-dot[aria-current="true"]::before {
+    width: 20px;
+    background: var(--hot);
+  }
   .tag { left: 12px; top: 12px; padding: 6px 12px; font-size: 11.5px; }
   .stack-specs { top: 52px; left: 12px; padding: 8px 11px; font-size: 11.5px; }
   .stack-specs li { font-size: 11.5px; gap: 6px; }
@@ -1523,7 +1577,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   .seg-thumb { display: none; }
   .seg button { min-height: 36px; padding: 0 13px; font-size: 12px; }
   .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .sub-chips { padding-inline: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 16px; }
+  .sub-chips { padding-inline: 12px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: manipulation; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 16px; }
   .sub-chips::-webkit-scrollbar { display: none; }
   .sub-chip { flex: none; padding: 6px 12px; font-size: 12px; }
   .menu-container { padding-inline: 12px; gap: 28px; }
@@ -1560,6 +1614,9 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   dialog.modal-dlg { width: calc(100vw - 16px); max-height: 92dvh; }
   .modal-head { padding: 14px 16px; }
   .modal-body { padding: 14px 16px; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .stack { scroll-behavior: smooth; }
 }
 @media (max-width: 520px) {
   .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
@@ -1627,7 +1684,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
 
     <nav class="tab nav" aria-label="Navigasi Utama">
       <span class="fil fil-tl"></span><span class="fil fil-tr"></span>
-      <div class="nav-links">
+      <div class="nav-links" data-lenis-prevent-horizontal>
         <a href="#tentang">Tentang</a>
         <a href="#signature">Signature</a>
         <a href="#galeri">Galeri</a>
@@ -1782,7 +1839,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   <!-- ======================================================================
        SECTION 4: STICKY STACKING HIGHLIGHT CARDS
        ====================================================================== -->
-  <section class="showcase">
+  <section class="showcase" aria-roledescription="carousel" aria-label="Ragam sajian istimewa">
     <div class="wrap sec-head">
       <h2 class="h2">Ragam sajian istimewa</h2>
       <div class="sec-aside">
@@ -1790,8 +1847,8 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
       </div>
     </div>
 
-    <div class="stack">
-      <article class="stack-item">
+    <div class="stack" id="stackTrack" role="group" aria-label="Sorotan kategori LURRE" tabindex="0" data-lenis-prevent-horizontal data-lenis-prevent-touch>
+      <article class="stack-item" role="group" aria-roledescription="slide" aria-label="1 dari 4" data-slide-name="Espresso &amp; Ice Coffee Milk">
         <div class="stack-card">
           <div class="stack-bg pdf-slot loaded" data-pdf-slot="p3_0" data-pdf-label="PDF Hal. 3 • Ice Coffee Milk Spread"><img src="assets/lurre_hd/p3_0.webp" loading="lazy" decoding="async" width="725" height="1080" alt="Ice Coffee Milk LURRE"></div>
           <span class="tag"><svg class="i"><use href="#i-cup"/></svg>01 · Espresso &amp; Ice Coffee Milk</span>
@@ -1809,7 +1866,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
         </div>
       </article>
 
-      <article class="stack-item">
+      <article class="stack-item" role="group" aria-roledescription="slide" aria-label="2 dari 4" data-slide-name="Botanical Tea, Mocktail &amp; Ice Blend">
         <div class="stack-card">
           <div class="stack-bg pdf-slot loaded" data-pdf-slot="p6_0" data-pdf-label="PDF Hal. 6 • Mocktail Spread"><img src="assets/lurre_hd/p6_0.webp" loading="lazy" decoding="async" width="723" height="1080" alt="Mocktail LURRE"></div>
           <span class="tag"><svg class="i"><use href="#i-cup"/></svg>02 · Botanical Tea, Mocktail &amp; Ice Blend</span>
@@ -1827,7 +1884,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
         </div>
       </article>
 
-      <article class="stack-item">
+      <article class="stack-item" role="group" aria-roledescription="slide" aria-label="3 dari 4" data-slide-name="Western &amp; Asian Kitchen">
         <div class="stack-card">
           <div class="stack-bg pdf-slot loaded" data-pdf-slot="p10_3" data-pdf-label="PDF Hal. 10 • L Ribs / Asian Kitchen"><img src="assets/lurre_hd/p10_3.webp" loading="lazy" decoding="async" width="484" height="648" alt="L Ribs Asian Kitchen LURRE"></div>
           <span class="tag"><svg class="i"><use href="#i-flame"/></svg>03 · Western &amp; Asian Kitchen</span>
@@ -1845,7 +1902,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
         </div>
       </article>
 
-      <article class="stack-item">
+      <article class="stack-item" role="group" aria-roledescription="slide" aria-label="4 dari 4" data-slide-name="Artisanal Dessert &amp; Kids Tray">
         <div class="stack-card">
           <div class="stack-bg pdf-slot loaded" data-pdf-slot="p14_1" data-pdf-label="PDF Hal. 14 • Brownies With Biscoff"><img src="assets/lurre_hd/p14_1.webp" loading="lazy" decoding="async" width="700" height="764" alt="Brownies With Biscoff LURRE"></div>
           <span class="tag"><svg class="i"><use href="#i-heart"/></svg>04 · Artisanal Dessert &amp; Kids Tray</span>
@@ -1863,6 +1920,12 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
         </div>
       </article>
     </div>
+    <div class="stack-controls" aria-label="Navigasi kartu sorotan">
+      <button type="button" class="stack-nav-btn" data-stack-dir="-1" aria-label="Kartu sebelumnya"><svg class="i"><use href="#i-left"/></svg></button>
+      <div class="stack-dots" id="stackDots" role="group" aria-label="Pilih kartu sorotan"></div>
+      <button type="button" class="stack-nav-btn" data-stack-dir="1" aria-label="Kartu berikutnya"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+    <p class="sr" id="stackStatus" role="status" aria-live="polite"></p>
   </section>
 
   <!-- ======================================================================
@@ -2045,7 +2108,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
       </div>
     </div>
 
-    <div class="sub-chips" id="subChips"></div>
+    <div class="sub-chips" id="subChips" data-lenis-prevent-horizontal data-lenis-prevent-touch></div>
     <div class="menu-container" id="menuContainer"></div>
   </section>
 
@@ -3486,7 +3549,7 @@ window.addEventListener('load', () => {
   gsap.registerPlugin(ScrollTrigger);
 
   if (window.Lenis) {
-    const lenis = new Lenis({ lerp: 0.1 });
+    const lenis = new Lenis({ lerp: 0.1, allowNestedScroll: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -3496,6 +3559,7 @@ window.addEventListener('load', () => {
     }));
   }
 
+  const isDesk = window.matchMedia('(min-width: 768px)').matches;
   // Hero pin & scrub
   const hero = document.querySelector('.hero');
   if (hero) {
@@ -3509,7 +3573,7 @@ window.addEventListener('load', () => {
        .to('.hero-title span:last-child', { yPercent: -15 }, 0)
        .to('.hero-outline', { scale: 1.18, opacity: 0 }, 0)
        .to('.hero-find', { yPercent: 60, autoAlpha: 0, duration: 0.7 }, 0)
-       .to('.hero-feat', { yPercent: 35, xPercent: 18, autoAlpha: 0, duration: 0.8 }, 0.05)
+       .to('.hero-feat', { yPercent: 35, xPercent: isDesk ? 18 : 0, autoAlpha: 0, duration: 0.8 }, 0.05)
        .to('.hero-mark', { rotate: -45, yPercent: 60, duration: 0.8 }, 0.05);
   }
 
@@ -3519,7 +3583,6 @@ window.addEventListener('load', () => {
   });
   gsap.fromTo('.stats > div', { '--rule': 0 }, { '--rule': 1, duration: 1.2, ease: 'power3.inOut', stagger: 0.14, scrollTrigger: { trigger: '.stats', start: 'top 90%', once: true } });
 
-  const isDesk = window.matchMedia('(min-width: 768px)').matches;
   // Sticky stacking cards (desktop only; mobile uses sleek horizontal snap carousel!)
   if (isDesk) {
     const stackItems = gsap.utils.toArray('.stack-item');
@@ -3589,10 +3652,12 @@ window.addEventListener('load', () => {
     });
   }
 
-  // Regions staggered slide
-  document.querySelectorAll('.region-row').forEach((row, i) => {
-    gsap.fromTo(row, { x: i % 2 === 0 ? -28 : 28 }, { x: 0, ease: 'none', scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 56%', scrub: 0.55 } });
-  });
+  // Regions staggered slide (desktop only; keeps mobile 2-col grid flush)
+  if (isDesk) {
+    document.querySelectorAll('.region-row').forEach((row, i) => {
+      gsap.fromTo(row, { x: i % 2 === 0 ? -28 : 28 }, { x: 0, ease: 'none', scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 56%', scrub: 0.55 } });
+    });
+  }
 
   // Menu category headers bidirectional rise (leaves cards crisp & always visible during filtering!)
   document.querySelectorAll('.cat-header').forEach(ch => {
@@ -3613,6 +3678,117 @@ window.addEventListener('load', () => {
   const chars = document.querySelectorAll('.wordmark .ch');
   if (chars.length) gsap.fromTo(chars, { yPercent: 115, rotate: 6 }, { yPercent: 0, rotate: 0, ease: 'back.out(1.7)', stagger: 0.08, scrollTrigger: { trigger: '.foot-mark-wrap', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 });
+
+// Mobile showcase carousel controls (native scroll & snap stays primary)
+(() => {
+  const track = document.getElementById('stackTrack');
+  const dotsWrap = document.getElementById('stackDots');
+  const statusEl = document.getElementById('stackStatus');
+  if (!track || !dotsWrap) return;
+  const slides = Array.from(track.querySelectorAll('.stack-item'));
+  if (slides.length < 2) return;
+
+  dotsWrap.innerHTML = slides.map((s, i) =>
+    `<button type="button" class="stack-dot" data-idx="${i}" aria-label="Lihat kartu ${i + 1} dari ${slides.length}: ${s.dataset.slideName || ''}"${i === 0 ? ' aria-current="true"' : ''}></button>`
+  ).join('');
+  const dots = Array.from(dotsWrap.querySelectorAll('.stack-dot'));
+
+  let activeIdx = 0;
+  let settledIdx = 0;
+  let pendingIdx = null;
+  let pendingFromLeft = null;
+  let rafId = 0;
+  let settleTimer = null;
+
+  const getNearestIdx = () => {
+    const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const refX = track.getBoundingClientRect().left + padLeft;
+    let best = 0;
+    let bestDist = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs(s.getBoundingClientRect().left - refX);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  };
+
+  const setActiveDot = idx => {
+    if (idx === activeIdx && dots[idx]?.getAttribute('aria-current') === 'true') return;
+    activeIdx = idx;
+    dots.forEach((d, i) => {
+      if (i === idx) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+  };
+
+  const goTo = idx => {
+    const next = (idx + slides.length) % slides.length;
+    const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const delta = slides[next].getBoundingClientRect().left - (track.getBoundingClientRect().left + padLeft);
+    pendingIdx = next;
+    pendingFromLeft = track.scrollLeft;
+    setActiveDot(next);
+    track.scrollBy({
+      left: delta,
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+    if (Math.abs(delta) < 1) {
+      pendingIdx = null;
+      pendingFromLeft = null;
+      settledIdx = next;
+    }
+  };
+
+  const onSettled = () => {
+    clearTimeout(settleTimer);
+    if (pendingIdx !== null && pendingFromLeft !== null && Math.abs(track.scrollLeft - pendingFromLeft) < 1) {
+      return;
+    }
+    const idx = getNearestIdx();
+    pendingIdx = null;
+    pendingFromLeft = null;
+    setActiveDot(idx);
+    if (idx !== settledIdx) {
+      settledIdx = idx;
+      if (statusEl) {
+        statusEl.textContent = `Kartu ${idx + 1} dari ${slides.length}: ${slides[idx].dataset.slideName || ''}`;
+      }
+    }
+  };
+
+  const clearPending = () => { pendingIdx = null; pendingFromLeft = null; };
+  track.addEventListener('pointerdown', clearPending, { passive: true });
+  track.addEventListener('touchstart', clearPending, { passive: true });
+  track.addEventListener('wheel', clearPending, { passive: true });
+
+  track.addEventListener('scroll', () => {
+    if (pendingIdx === null && !rafId) {
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        setActiveDot(getNearestIdx());
+      });
+    }
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(onSettled, 150);
+  }, { passive: true });
+
+  if ('onscrollend' in window) {
+    track.addEventListener('scrollend', onSettled, { passive: true });
+  }
+
+  dotsWrap.addEventListener('click', e => {
+    const btn = e.target.closest('.stack-dot');
+    if (!btn) return;
+    goTo(Number(btn.dataset.idx));
+  });
+
+  document.querySelectorAll('[data-stack-dir]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const base = pendingIdx !== null ? pendingIdx : getNearestIdx();
+      goTo(base + Number(btn.dataset.stackDir));
+    });
+  });
+})();
 </script>
 </body>
 </html>
