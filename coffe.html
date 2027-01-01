@@ -1468,44 +1468,86 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   .orb-card-body h3 { font-size: 20px; }
   .orb-card-body p { font-size: 12.5px; min-height: 2.4em; }
 
-  .showcase { padding-block: 64px; }
-  .stack { padding-inline: 12px; gap: 22px; }
-  .tag { left: 14px; top: 14px; padding: 7px 13px; font-size: 12px; }
-  .stack-specs { top: 58px; left: 14px; padding: 9px 12px; font-size: 12px; }
-  .stack-specs li { font-size: 12px; gap: 6px; }
-  .stack-plate { width: calc(100% - 20px); padding: 16px 16px 14px; }
-  .stack-plate h3 { font-size: 20px; }
-  .stack-where { font-size: 12.5px; }
-  .stack-price { font-size: 19px; margin-top: 4px; }
+  .showcase { padding-block: 48px; }
+  .stack {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 14px 14px;
+    gap: 12px;
+  }
+  .stack::-webkit-scrollbar { display: none; }
+  .stack-item { position: static; flex: 0 0 84vw; max-width: 340px; scroll-snap-align: center; }
+  .stack-card { height: 400px; min-height: 0; max-height: none; border-radius: 26px; }
+  .tag { left: 12px; top: 12px; padding: 6px 12px; font-size: 11.5px; }
+  .stack-specs { top: 52px; left: 12px; padding: 8px 11px; font-size: 11.5px; }
+  .stack-specs li { font-size: 11.5px; gap: 6px; }
+  .stack-plate { width: calc(100% - 16px); padding: 14px 14px 12px; border-radius: 0 22px 0 0; }
+  .stack-plate h3 { font-size: 18px; }
+  .stack-where { font-size: 12px; }
+  .stack-price { font-size: 17px; margin-top: 4px; }
 
-  .region-list { padding-inline: 12px; gap: 10px; }
-  .region-row { padding: 12px 8px 12px 18px; border-radius: 30px; }
+  .regions { padding-block: 24px 48px; }
+  .region-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .region-row {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 8px 12px;
+    border-radius: 22px;
+    min-height: 100%;
+    text-align: left;
+  }
+  .region-pic { --pic-h: 96px; width: 100%; height: 96px; border-radius: 16px; }
+  .region-pic .ibtn { width: 32px; height: 32px; margin-top: 0; top: 8px; right: 8px; }
+  .region-name { font-size: 15.5px; line-height: 1.15; padding-inline: 4px; }
+  .region-meta { font-size: 11px; line-height: 1.35; padding-inline: 4px; }
   .bento { padding-inline: 12px; gap: 10px; }
   .cap { --fillet: 12px; padding: 6px 11px 6px 10px; font-size: 11px; max-width: calc(100% - 14px); }
 
-  .proc-stage { padding: 92px 16px 24px; }
-  .proc-title { max-width: 100%; font-size: clamp(28px, 8vw, 40px); }
-  .proc-lens { --d: 72px; --gap: 7px; }
-  .proc-card { padding: 20px 18px 14px; }
+  .proc-stage { padding: 80px 16px 20px; min-height: 82svh; gap: 24px; }
+  .proc-title { max-width: 100%; font-size: clamp(26px, 7.6vw, 38px); }
+  .proc-lens { --d: 68px; --gap: 7px; }
+  .proc-card { padding: 18px 16px 12px; }
 
-  .menu-sec { padding-block: 48px 64px; }
-  .menu-toolbar { padding-inline: 12px; gap: 12px; }
+  .menu-sec { padding-block: 36px 52px; }
+  .menu-toolbar { padding-inline: 12px; gap: 10px; margin-bottom: 14px; }
   .seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; padding: 6px; border-radius: 22px; overflow: visible; }
   .seg-thumb { display: none; }
-  .seg button { min-height: 38px; padding: 0 14px; font-size: 12.5px; }
+  .seg button { min-height: 36px; padding: 0 13px; font-size: 12px; }
   .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .sub-chips { padding-inline: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 22px; }
+  .sub-chips { padding-inline: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 16px; }
   .sub-chips::-webkit-scrollbar { display: none; }
-  .sub-chip { flex: none; }
-  .menu-container { padding-inline: 12px; gap: 36px; }
-  .menu-grid { grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr)); gap: 12px; }
-  .mcard-thumb { height: 196px; }
+  .sub-chip { flex: none; padding: 6px 12px; font-size: 12px; }
+  .menu-container { padding-inline: 12px; gap: 28px; }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mcard { border-radius: 18px; }
+  .mcard-thumb { height: 126px; }
+  .mcard-body { padding: 10px 10px 11px; gap: 8px; }
+  .mcard-name { font-size: 13.5px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mcard-tags { gap: 4px; margin-top: 4px; }
+  .temp-pill { padding: 2px 6px 2px 5px; font-size: 9px; gap: 3px; }
+  .temp-pill .i { width: 10px; height: 10px; }
+  .mcard-desc { font-size: 11px; line-height: 1.38; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mcard-foot { padding-top: 8px; gap: 4px; flex-direction: column; align-items: flex-start; }
+  .mcard-prices { gap: 8px; flex-wrap: wrap; }
+  .mcard-price { font-size: 14px; }
+  .mcard-price small { font-size: 9px; }
+  .mcard-hint { display: none; }
 
-  .rev { width: min(300px, 84vw); padding: 20px 18px 16px; }
-  .rev blockquote { font-size: 15.5px; }
-  .faq { padding-block: 64px; }
-  .qa summary { padding: 12px 12px 12px 18px; font-size: 15.5px; }
-  .qa-body { padding: 0 18px 18px; font-size: 14px; }
+  .rev-stage { padding-block: 48px 34px; }
+  .rev { width: min(290px, 82vw); padding: 18px 16px 14px; }
+  .rev blockquote { font-size: 15px; }
+  .faq { padding-block: 48px; }
+  .qa summary { padding: 12px 12px 12px 18px; font-size: 15px; }
+  .qa-body { padding: 0 18px 16px; font-size: 13.5px; }
 
   .contact-wrap { --d: 72px; --gap: 6px; left: 10px; right: 10px; bottom: 10px; }
   .contact-card { padding: 16px 16px 14px; }
@@ -1521,8 +1563,6 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
 }
 @media (max-width: 520px) {
   .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
-  .region-row { grid-template-columns: minmax(0, 1fr) 114px; }
-  .region-pic .ibtn { right: 8px; width: 34px; height: 34px; margin-top: -17px; }
   .temp-btn { padding: 8px 11px; font-size: 12px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .stats dd { font-size: 24px; }
@@ -1710,9 +1750,9 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   <!-- ======================================================================
        SECTION 3: 3D ORBITAL RING CAROUSEL (ALL 6 BEVERAGE PDF SPREADS)
        ====================================================================== -->
-  <section id="signature" class="orbital-sec" aria-label="Koleksi Minuman Pilihan">
+  <section id="signature" class="orbital-sec" aria-label="LURRE Beverage Collection">
     <div class="orbital-head">
-      <h2 class="h2">Koleksi Minuman Pilihan</h2>
+      <h2 class="h2">LURRE Beverage Collection</h2>
     </div>
 
     <div class="orb-pager" id="orbPager" role="tablist" aria-label="Pilih kategori minuman"></div>
@@ -1744,7 +1784,7 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
        ====================================================================== -->
   <section class="showcase">
     <div class="wrap sec-head">
-      <h2 class="h2">Ragam sajian andalan</h2>
+      <h2 class="h2">Ragam sajian istimewa</h2>
       <div class="sec-aside">
         <p>Setiap kategori disajikan dengan karakter rasa yang kuat dari Barista Breakfast, Botanical Mocktail, hingga L Ribs dan Brownies Biscoff.</p>
       </div>
@@ -3098,7 +3138,7 @@ function renderMenu() {
     const totalItems = MENU_DATA.reduce((s, c) => s + c.items.length, 0);
     html = `
       <div class="cat-block">
-        <div class="cat-header"><h3>Menu Favorit LURRE</h3><span>8 Pilihan Andalan · Kopi, Mocktail, Eatery &amp; Dessert</span></div>
+        <div class="cat-header"><h3>Menu Favorit LURRE</h3><span>8 Kurasi Terbaik · Kopi, Mocktail, Eatery &amp; Dessert</span></div>
         <div class="menu-grid">${picks.map(p => buildMenuCardHtml(p.cat, p.it)).join('')}</div>
 
       </div>
@@ -3479,27 +3519,31 @@ window.addEventListener('load', () => {
   });
   gsap.fromTo('.stats > div', { '--rule': 0 }, { '--rule': 1, duration: 1.2, ease: 'power3.inOut', stagger: 0.14, scrollTrigger: { trigger: '.stats', start: 'top 90%', once: true } });
 
-  // Sticky stacking cards
-  const stackItems = gsap.utils.toArray('.stack-item');
-  stackItems.forEach((item, i) => {
-    const card = item.querySelector('.stack-card'), next = stackItems[i + 1];
-    if (next && card) gsap.to(card, { scale: 0.92, '--dim': 0.55, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 48px', scrub: true } });
-  });
+  const isDesk = window.matchMedia('(min-width: 768px)').matches;
+  // Sticky stacking cards (desktop only; mobile uses sleek horizontal snap carousel!)
+  if (isDesk) {
+    const stackItems = gsap.utils.toArray('.stack-item');
+    stackItems.forEach((item, i) => {
+      const card = item.querySelector('.stack-card'), next = stackItems[i + 1];
+      if (next && card) gsap.to(card, { scale: 0.92, '--dim': 0.55, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 48px', scrub: true } });
+    });
 
-  // Sliding pill rows
-  document.querySelectorAll('.region-row').forEach(row => {
-    const pic = row.querySelector('.region-pic');
-    if (pic) { const dx = Math.max(0, Math.round(pic.offsetWidth - pic.offsetHeight)); gsap.fromTo(pic, { clipPath: `inset(0px 0px 0px ${dx}px round 999px)` }, { clipPath: 'inset(0px 0px 0px 0px round 999px)', ease: 'power2.inOut', scrollTrigger: { trigger: pic, start: 'top 92%', end: 'top 50%', scrub: 0.6 } }); }
-  });
+    // Sliding pill rows (desktop only; mobile uses 2-col compact cards!)
+    document.querySelectorAll('.region-row').forEach(row => {
+      const pic = row.querySelector('.region-pic');
+      if (pic) { const dx = Math.max(0, Math.round(pic.offsetWidth - pic.offsetHeight)); gsap.fromTo(pic, { clipPath: `inset(0px 0px 0px ${dx}px round 999px)` }, { clipPath: 'inset(0px 0px 0px 0px round 999px)', ease: 'power2.inOut', scrollTrigger: { trigger: pic, start: 'top 92%', end: 'top 50%', scrub: 0.6 } }); }
+    });
+  }
 
   // Pinned Culinary Journey
   const procSec = document.querySelector('.process'), procSteps = gsap.utils.toArray('.proc-step');
   const ringFg = document.querySelector('.ring-fg'), procLens = document.querySelector('.proc-lens'), procStage = document.querySelector('.proc-stage');
   if (procSec && procSteps.length > 1) {
     const n = procSteps.length;
+    const pinMult = isDesk ? 0.7 : 0.42;
     gsap.set(procSteps.slice(1), { autoAlpha: 0, y: 32 });
     if (ringFg) gsap.set(ringFg, { strokeDashoffset: 1 - 1 / n });
-    const ptl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: procSec, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.7 * (n - 1)), pin: true, scrub: 0.7, invalidateOnRefresh: true } });
+    const ptl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: procSec, start: 'top top', end: () => '+=' + Math.round(innerHeight * pinMult * (n - 1)), pin: true, scrub: 0.7, invalidateOnRefresh: true } });
     procSteps.forEach((step, i) => {
       if (!i) return;
       ptl.to(procSteps[i - 1], { autoAlpha: 0, y: -32, duration: 0.35 }, i - 0.55).to(step, { autoAlpha: 1, y: 0, duration: 0.4 }, i - 0.25);
@@ -3538,10 +3582,12 @@ window.addEventListener('load', () => {
   gsap.fromTo('.orbital-sec', { scale: 0.965, y: 24 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '.orbital-sec', start: 'top 92%', end: 'top 35%', scrub: 0.65 } });
   gsap.fromTo('.orbit-ring-svg', { rotate: -6, scale: 0.92 }, { rotate: 6, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.orbital-sec', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
 
-  // Stack card background subtle parallax
-  document.querySelectorAll('.stack-bg img').forEach(img => {
-    gsap.fromTo(img, { scale: 1.08, yPercent: -4 }, { scale: 1.0, yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.stack-item'), start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
+  // Stack card background subtle parallax (desktop only)
+  if (isDesk) {
+    document.querySelectorAll('.stack-bg img').forEach(img => {
+      gsap.fromTo(img, { scale: 1.08, yPercent: -4 }, { scale: 1.0, yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.stack-item'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
 
   // Regions staggered slide
   document.querySelectorAll('.region-row').forEach((row, i) => {
