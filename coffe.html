@@ -185,6 +185,15 @@ main > section, .cat-block { scroll-margin-top: 92px; }
 .pdf-slot.loaded { cursor: default; background: #181311; }
 .pdf-slot.zoomable.loaded { cursor: zoom-in; }
 .pdf-slot.loaded::before, .pdf-slot.loaded::after { display: none; }
+.pdf-slot.loaded.img-loading { background: #221B17; }
+.pdf-slot.loaded.img-loading::before { display: block; }
+.pdf-slot.loaded.img-loading img { opacity: 0; }
+.pdf-slot.loaded.img-ready img { opacity: 1; }
+.pdf-slot.loaded.img-error::before { display: none; }
+.pdf-slot.loaded.img-error::after { display: grid; content: "Foto belum termuat"; font-size: 9.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .pdf-slot::before { animation: none; background: rgba(240, 196, 154, .08); }
+}
 .pdf-slot img {
   width: 100%;
   height: 100%;
@@ -331,25 +340,131 @@ main > section, .cat-block { scroll-margin-top: 92px; }
 html.dark .disc { background-color: #F2EAE0; color: #241913; box-shadow: 0 0 0 1.5px rgba(240, 196, 154, .55), inset 0 2px 0 rgba(255,255,255,.8), 0 14px 30px -14px rgba(0,0,0,.75); }
 
 /* ==========================================================================
-   1. SPIRAL ESPRESSO SPLASH INTRO (PURE CANVAS, ZERO EXTERNAL IMAGES)
+   1. LURRE BRANDED LOADING SCREEN (REAL CRITICAL ASSET PROGRESS)
    ========================================================================== */
-#splashWrap { position: fixed; inset: 0; z-index: 200; background: #1C130E; }
-#splashCanvas { width: 100%; height: 100%; display: block; }
+#splashWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, #2F1F16 0%, #1C130E 58%, #120B08 100%);
+  color: #F5EFE8;
+  touch-action: none;
+  opacity: 1;
+  transition: opacity .48s var(--ease-out), transform .48s var(--ease-out);
+}
+#splashWrap.is-done {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+.splash-card {
+  width: min(300px, calc(100vw - 48px));
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.splash-badge {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #F5EFE8;
+  color: #241913;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .72), 0 0 0 1px rgba(240, 196, 154, .35);
+}
+.splash-badge::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 196, 154, .38);
+  border-top-color: #F0C49A;
+  animation: splashSpin 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-badge::after { animation: none; border-top-color: rgba(240, 196, 154, .55); }
+}
+@keyframes splashSpin {
+  to { transform: rotate(360deg); }
+}
+.splash-badge svg { width: 38px; height: 38px; display: block; }
+.splash-word {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(34px, 9vw, 44px);
+  line-height: 1;
+  letter-spacing: .12em;
+  color: #F5EFE8;
+  margin-top: 4px;
+}
+.splash-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #D4A373;
+}
+.splash-progress-wrap {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.splash-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(245, 239, 232, .14);
+}
+.splash-progress::-webkit-progress-bar { background: transparent; }
+.splash-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #C8742F 0%, #F0C49A 100%);
+  border-radius: 999px;
+  transition: inline-size .22s ease-out;
+}
+.splash-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #C8742F 0%, #F0C49A 100%);
+  border-radius: 999px;
+  transition: inline-size .22s ease-out;
+}
+.splash-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(245, 239, 232, .74);
+  font-weight: 600;
+}
+.splash-pct {
+  color: #F0C49A;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
 .splash-skip {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 201;
-  padding: 10px 20px;
+  min-height: 38px;
+  padding: 9px 18px;
   border-radius: 999px;
   background: rgba(245, 239, 232, .12);
   color: #F5EFE8;
   border: 1px solid rgba(240, 196, 154, .35);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
   backdrop-filter: blur(8px);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
 }
 .splash-skip:hover { background: var(--hot); color: #1C130E; }
 
@@ -1453,6 +1568,8 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   .hero-feat { bottom: max(16px, env(safe-area-inset-bottom)); }
   .feat { padding: 16px 16px 14px 18px; }
   .feat-name { font-size: 19px; }
+  .hero-feat { --d: 64px; }
+  .feat-sub { padding-left: calc(var(--d) - 6px); }
 
   .intro { padding-block: 64px 52px; }
   .statement { font-size: clamp(22px, 6vw, 32px); line-height: 1.3; }
@@ -1668,11 +1785,40 @@ html.dark .toast { background: var(--glow); color: #1C130E; }
   <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
-<!-- 1. PROCEDURAL SPIRAL ESPRESSO SPLASH -->
-<div id="splashWrap" aria-hidden="true">
-  <canvas id="splashCanvas"></canvas>
+<!-- 1. LURRE BRANDED LOADING SCREEN -->
+<div id="splashWrap" role="region" aria-label="Memuat Lurre Coffee">
+  <div class="splash-card">
+    <div class="splash-badge" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M5 4h22l-5 10H10L5 4Z" fill="#241913"/>
+        <rect x="8" y="15" width="16" height="2.8" rx="1.4" fill="#6F4329"/>
+        <path d="M10 19h12l2.8 9.5H7.2L10 19Z" fill="#241913"/>
+        <path d="M23 20.5h3.1a2 2 0 0 1 2 2v3.2a2 2 0 0 1-2 2h-2.1" stroke="#241913" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="splash-word">LURRE</p>
+    <p class="splash-tag">Good Coffee, Better Moments.</p>
+    <div class="splash-progress-wrap">
+      <progress id="splashProgress" class="splash-progress" max="100" value="8" aria-label="Progres memuat halaman dan foto menu LURRE"></progress>
+      <div class="splash-meta">
+        <span id="splashLabel">Menyiapkan halaman...</span>
+        <span id="splashPct" class="splash-pct">8%</span>
+      </div>
+    </div>
+  </div>
   <button id="splashSkip" class="splash-skip" type="button">Lewati</button>
 </div>
+<p id="splashStatus" class="sr" role="status" aria-live="polite"></p>
+<script>
+  (function(){
+    var s = document.getElementById('splashSkip'), w = document.getElementById('splashWrap');
+    if (s && w) s.addEventListener('click', function(){
+      window.__lurreSplashSkipped = true;
+      w.classList.add('is-done');
+      setTimeout(function(){ if (w.parentNode) w.remove(); }, 480);
+    });
+  })();
+</script>
 
 <!-- 2. FIXED FRAMED HEADER -->
 <header class="head framed" data-head>
@@ -2895,6 +3041,35 @@ function resolveSlotUrl(slotId) {
   return null;
 }
 
+function bindImgReveal(scope) {
+  (scope || document).querySelectorAll('.pdf-slot').forEach(el => {
+    const img = el.querySelector('img');
+    if (!img || !img.getAttribute('src')) return;
+    const curSrc = img.getAttribute('src');
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        el.classList.remove('img-loading', 'img-error');
+        el.classList.add('img-ready');
+      } else {
+        el.classList.remove('img-loading', 'img-ready');
+        el.classList.add('img-error');
+      }
+      return;
+    }
+    el.classList.remove('img-ready', 'img-error');
+    el.classList.add('img-loading');
+    if (img.dataset.revealSrc === curSrc) return;
+    img.dataset.revealSrc = curSrc;
+    const done = ok => {
+      if (img.getAttribute('src') !== curSrc) return;
+      el.classList.remove('img-loading');
+      el.classList.add(ok ? 'img-ready' : 'img-error');
+    };
+    img.addEventListener('load', () => done(true), { once: true });
+    img.addEventListener('error', () => done(false), { once: true });
+  });
+}
+
 function applyExtractedImages() {
   const count = extractedAssets._total || 0;
   const hasAny = count > 0;
@@ -2903,7 +3078,7 @@ function applyExtractedImages() {
     const url = resolveSlotUrl(slotId);
     const img = el.querySelector('img');
     if (url && img) {
-      img.src = url;
+      if (img.getAttribute('src') !== url) img.src = url;
       el.classList.add('loaded');
       if (el.closest('.bento') || el.classList.contains('mcard-thumb')) el.classList.add('zoomable');
       if (el.classList.contains('mcard-thumb') && PORTRAIT_DRINK_SLOTS.has(slotId)) {
@@ -2916,6 +3091,7 @@ function applyExtractedImages() {
       }
     }
   });
+  bindImgReveal(document);
 
   if (hasAny) {
     const pdfDotEl = document.getElementById('pdfDot');
@@ -3247,6 +3423,7 @@ function renderMenu() {
   }
 
   container.innerHTML = html || '<p class="lede">Menu tidak ditemukan. Coba ubah filter atau kata kunci.</p>';
+  bindImgReveal(container);
   if (window.ScrollTrigger) ScrollTrigger.refresh();
 }
 
@@ -3491,52 +3668,103 @@ document.getElementById('newsForm').addEventListener('submit', e => {
 });
 
 /* ==========================================================================
-   PROCEDURAL SPIRAL ESPRESSO SPLASH (~1.5s, PURE CANVAS)
+   LURRE BRANDED LOADING SCREEN (TRACKS REAL HERO, PRIORITY IMAGES & FONTS)
    ========================================================================== */
 (function runSplash() {
   const wrap = document.getElementById('splashWrap');
-  const cv = document.getElementById('splashCanvas');
-  if (!wrap || reduceMotion || window.scrollY > 30) { if (wrap) wrap.remove(); return; }
+  const bar = document.getElementById('splashProgress');
+  const pctEl = document.getElementById('splashPct');
+  const labelEl = document.getElementById('splashLabel');
+  const statusEl = document.getElementById('splashStatus');
+  if (!wrap) return;
+  if (window.__lurreSplashSkipped || window.scrollY > 40) { wrap.remove(); return; }
+
+  const MIN_MS = reduceMotion ? 120 : 600;
+  const MAX_MS = 4500;
+  const tStart = performance.now();
   let done = false;
-  const finish = () => { if (done) return; done = true; wrap.remove(); };
-  document.getElementById('splashSkip').addEventListener('click', finish);
-  wrap.addEventListener('click', finish);
+  let targetPct = 14;
+  let shownPct = 8;
+  let tasksDone = 0;
 
-  const ctx = cv.getContext('2d');
-  let t0 = null;
-  function tick(now) {
+  const setLabel = txt => { if (labelEl && labelEl.textContent !== txt) labelEl.textContent = txt; };
+  if (statusEl) setTimeout(() => { if (!done) statusEl.textContent = 'Memuat halaman dan foto menu Lurre Coffee.'; }, 120);
+
+  const finish = () => {
     if (done) return;
-    if (t0 === null) t0 = now;
-    const t = (now - t0) / 1000;
-    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2, diag = Math.hypot(W, H) / 2;
-    const burst = Math.max(0, Math.min(1, (t - 0.34) / 0.38));
-    const easeBurst = 1 - Math.pow(1 - burst, 3);
+    done = true;
+    targetPct = 100;
+    shownPct = 100;
+    if (bar) bar.value = 100;
+    if (pctEl) pctEl.textContent = '100%';
+    setLabel('Siap dinikmati!');
+    if (statusEl) {
+      statusEl.textContent = 'Lurre Coffee siap dijelajahi.';
+      setTimeout(() => { statusEl.textContent = ''; }, 500);
+    }
+    wrap.classList.add('is-done');
+    setTimeout(() => wrap.remove(), reduceMotion ? 80 : 500);
+  };
 
-    ctx.fillStyle = '#1C130E'; ctx.fillRect(0, 0, W, H);
-    if (burst > 0) {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath(); ctx.arc(cx, cy, easeBurst * diag * 1.18, 0, Math.PI * 2); ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
-    }
-    const sp = Math.min(1, t / 0.38);
-    if (burst < 0.92) {
-      ctx.save(); ctx.globalAlpha = 1 - burst; ctx.beginPath();
-      for (let i = 0; i <= 90 * sp; i++) {
-        const u = (i / 90) * Math.PI * 3.4;
-        const r = (1 - i / 90 * 0.72) * Math.min(W, H) * 0.24 + easeBurst * diag * 0.6;
-        const x = cx + Math.cos(u - Math.PI / 2) * r, y = cy + Math.sin(u - Math.PI / 2) * r;
-        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = '#C8742F'; ctx.lineWidth = 10 + easeBurst * 16; ctx.lineCap = 'round'; ctx.stroke();
-      ctx.strokeStyle = '#F0C49A'; ctx.lineWidth = 3; ctx.stroke();
-      ctx.restore();
-    }
-    if (t < 0.72) requestAnimationFrame(tick); else finish();
+  document.getElementById('splashSkip').addEventListener('click', finish);
+  const hardTimeout = setTimeout(finish, MAX_MS);
+
+  // Collect real critical assets (hero LCP + visible non-lazy priority images + fonts)
+  const heroImg = document.querySelector('.hero-drift img');
+  const otherImgs = Array.from(new Set(
+    Array.from(document.querySelectorAll('.hero-find img, .hero-feat img, .intro img, .orb-card:first-child img'))
+      .filter(im => im && im !== heroImg && im.getAttribute('src') && im.getAttribute('loading') !== 'lazy' && im.getClientRects().length > 0)
+  ));
+  const waitImg = im => new Promise(res => {
+    if (!im || !im.getAttribute('src') || im.complete) return res();
+    im.addEventListener('load', res, { once: true });
+    im.addEventListener('error', res, { once: true });
+  });
+
+  const weighted = [];
+  if (heroImg) weighted.push({ weight: 42, promise: waitImg(heroImg), label: 'Memuat foto utama...' });
+  const perOther = otherImgs.length ? 30 / otherImgs.length : 0;
+  otherImgs.forEach(im => weighted.push({ weight: perOther, promise: waitImg(im), label: 'Memuat koleksi menu...' }));
+  if (document.fonts && document.fonts.ready) {
+    weighted.push({ weight: 14, promise: document.fonts.ready.catch(() => {}), label: 'Menyiapkan tipografi...' });
   }
-  requestAnimationFrame(tick);
+  const totalWeight = weighted.reduce((s, w) => s + w.weight, 0) || 1;
+  let completedWeight = 0;
+
+  setLabel('Memuat foto utama...');
+  bindImgReveal(document);
+
+  if (!weighted.length) {
+    targetPct = 100;
+    setTimeout(() => { clearTimeout(hardTimeout); finish(); }, MIN_MS);
+  } else {
+    weighted.forEach(task => {
+      task.promise.then(() => {
+        completedWeight += task.weight;
+        tasksDone++;
+        const ratio = Math.min(1, completedWeight / totalWeight);
+        targetPct = Math.max(targetPct, Math.round(14 + ratio * 86));
+        if (ratio >= 0.99) setLabel('Hampir siap...');
+        else if (ratio >= 0.5) setLabel('Menyajikan koleksi menu...');
+        if (tasksDone === weighted.length) {
+          const waitLeft = Math.max(0, MIN_MS - (performance.now() - tStart));
+          setTimeout(() => { clearTimeout(hardTimeout); finish(); }, waitLeft);
+        }
+      });
+    });
+  }
+
+  function animateProgress() {
+    if (done) return;
+    const elapsedRatio = Math.min(0.92, (performance.now() - tStart) / MAX_MS);
+    const goal = Math.max(targetPct, Math.round(12 + elapsedRatio * 75));
+    shownPct += (goal - shownPct) * 0.16;
+    const rounded = Math.min(99, Math.round(shownPct));
+    if (bar) bar.value = rounded;
+    if (pctEl) pctEl.textContent = rounded + '%';
+    requestAnimationFrame(animateProgress);
+  }
+  requestAnimationFrame(animateProgress);
 })();
 
 /* ==========================================================================
