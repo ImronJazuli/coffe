@@ -1,6 +1,6 @@
 # LURRE Coffee — Mocktail, Eatery & Artisanal Dessert
 
-Website buku menu interaktif **Lurre Coffee** (Kediri) dengan seluruh aset foto asli dari `MENU BOOK LURRE.pdf` yang telah ditingkatkan resolusinya (4× AI Upscale Real-ESRGAN ke WebP HD) dan ditanamkan langsung secara offline/standalone.
+Website buku menu & branding interaktif **Lurre Coffee** (Kediri) dengan 64 aset foto HD WebP (57 kartu menu unik, hasil ekstraksi `MENU BOOK LURRE.pdf` + 4× AI Upscale Real-ESRGAN serta 3 foto studio tambahan untuk varian yang tidak terpotret terpisah), logo resmi `LURRE·` transparan, dan performa cepat (`292.5 KB` HTML, lazy-loaded assets).
 
 ## Live Demo (GitHub Pages)
 - https://imronjazuli.github.io/coffe/
@@ -14,8 +14,8 @@ Website buku menu interaktif **Lurre Coffee** (Kediri) dengan seluruh aset foto 
 - **Linktree:** https://linktr.ee/lurrecoffee
 
 ## Struktur Berkas
-- `index.html` — halaman utama (salinan siap GitHub Pages)
-- `lurre_coffee_mocktail_eatery_artisanal_dessert.html` — file HTML standalone (52 aset HD WebP tertanam)
-- `assets/lurre_hd/` — 52 aset foto HD WebP hasil upscale Real-ESRGAN 4×
-- `assets/lurre/` — 52 aset foto hasil ekstraksi asli dari PDF
+- `index.html` — halaman utama siap GitHub Pages (`292.5 KB`, memuat aset dari `assets/lurre_hd/`)
+- `lurre_coffee_mocktail_eatery_artisanal_dessert.html` — salinan sinkron dari `index.html`
+- `assets/lurre_hd/` — 64 aset foto HD WebP + ikon/wordmark transparan `LURRE·` (mode terang & gelap)
+- `assets/lurre/` — aset foto hasil ekstraksi asli dari PDF
 - `MENU BOOK LURRE.pdf` — sumber buku menu PDF (14 halaman)
